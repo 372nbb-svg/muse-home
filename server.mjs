@@ -78,6 +78,7 @@ createServer((req, res) => {
   if (url.pathname === '/chat') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(chatPage); }
   if (url.pathname === '/chat-api' && req.method === 'GET') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(chatState)); }
   if (url.pathname === '/chat-api' && req.method === 'POST') { let b=''; req.on('data',c=>b+=c); req.on('end',()=>{ try{const j=JSON.parse(b); if(j.history)chatState.history=j.history; if(j.muse!==undefined)chatState.muse=j.muse;}catch(e){} res.writeHead(200,{'Content-Type':'application/json'}); res.end('{}'); }); return; }
+  if (url.pathname === '/healthz') { res.writeHead(200,{'Content-Type':'application/json'}); return res.end(JSON.stringify({ok:true,uptime:process.uptime()})); }
   if (url.pathname === '/game') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(game); }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(blank);
