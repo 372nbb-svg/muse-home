@@ -1,5 +1,8 @@
 import { createServer } from 'node:http';
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const game2 = readFileSync(new URL('./game2.html', import.meta.url), 'utf8');
 
 const port = process.env.PORT || 3000;
 const ownerKey = process.env.OWNER_KEY || process.env.SITE_PASSWORD || '';
@@ -80,6 +83,7 @@ createServer((req, res) => {
   if (url.pathname === '/chat-api' && req.method === 'POST') { let b=''; req.on('data',c=>b+=c); req.on('end',()=>{ try{const j=JSON.parse(b); if(j.history)chatState.history=j.history; if(j.muse!==undefined)chatState.muse=j.muse;}catch(e){} res.writeHead(200,{'Content-Type':'application/json'}); res.end('{}'); }); return; }
   if (url.pathname === '/healthz') { res.writeHead(200,{'Content-Type':'application/json'}); return res.end(JSON.stringify({ok:true,uptime:process.uptime()})); }
   if (url.pathname === '/game') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(game); }
+  if (url.pathname === '/game2' || url.pathname === '/game2.htm' || url.pathname === '/game2.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(game2); }
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end(blank);
 }).listen(port, () => console.log('listening', port));
